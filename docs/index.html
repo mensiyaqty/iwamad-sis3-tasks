@@ -1,35 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>iwamad-sis3-tasks</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Tasks</h1>
+      <p class="hint">Add tasks below or remove completed items.</p>
+    </header>
 
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/iwamad-sis3-tasks/_expo/static/js/web/entry-f1d344d1de3af83beb2aa873382657ef.js" defer></script>
+    <form id="task-form" class="task-form" novalidate>
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Enter a new task..."
+        aria-label="New task title"
+      />
+      <button type="submit" class="btn-primary">Add</button>
+    </form>
+    <p id="error-msg" class="error" role="alert"></p>
+
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-state" class="empty-state" hidden>No tasks yet. Add one above!</p>
+  </main>
+
+  <script>
+    const form = document.getElementById("task-form");
+    const input = document.getElementById("task-input");
+    const errorMsg = document.getElementById("error-msg");
+    const list = document.getElementById("task-list");
+    const emptyState = document.getElementById("empty-state");
+
+    let tasks = [
+      { id: 1, title: "Review project requirements" },
+      { id: 2, title: "Test mobile layout" },
+      { id: 3, title: "Verify deployment" }
+    ];
+
+    function render() {
+      list.innerHTML = "";
+      emptyState.hidden = tasks.length > 0;
+
+      tasks.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+
+        const span = document.createElement("span");
+        span.textContent = task.title;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-delete";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => {
+          tasks = tasks.filter((t) => t.id !== task.id);
+          render();
+        };
+
+        li.append(span, delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = input.value.trim();
+      if (!title) {
+        errorMsg.textContent = "Task title cannot be empty.";
+        return;
+      }
+      errorMsg.textContent = "";
+      tasks = [{ id: Date.now(), title }, ...tasks];
+      input.value = "";
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
