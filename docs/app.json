@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "iwamad-sis3-tasks",
+    "slug": "iwamad-sis3-tasks",
+    "experiments": {
+      "baseUrl": "/iwamad-sis3-tasks"
+    }
+  }
+}

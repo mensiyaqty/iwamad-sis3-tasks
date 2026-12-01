@@ -1,0 +1,7 @@
+{
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "export:web": "npx expo export --platform web && rm -rf docs && mkdir -p docs && cp -r dist/* docs/ && cp docs/index.html docs/404.html"
+  }
+}
